@@ -110,6 +110,7 @@ interface InsuranceEntry {
   clientName: string;
   clientAddress: string;
   selectedBankName: string;
+  insuranceType?: 'bank-funded' | 'client' | 'agrogreen' | 'warehouse-owner'; // Added missing insuranceType property
   firePolicyCompanyName: string;
   firePolicyNumber: string;
   firePolicyAmount: string;
@@ -795,7 +796,7 @@ export default function WarehouseInspectionForm({
     })));
     
     return finalInsurances;
-  }, []);
+  }, [formData.warehouseName, formData.state, formData.branch, formData.location]);
 
   // Fetch associated banks for a given warehouse code
   const fetchAssociatedBanks = useCallback(async (warehouseCode: string) => {
@@ -3559,7 +3560,7 @@ export default function WarehouseInspectionForm({
                               ...doc.data(),
                               sourceDocumentId: doc.id,
                               sourceCollection: 'insurance'
-                            }))
+                            } as InsuranceEntry))
                             .filter(insurance => insurance.insuranceType === 'warehouse-owner');
                           console.log('Found Warehouse Owner insurance data:', warehouseInsurances);
                           setWarehouseInsuranceData(warehouseInsurances);
